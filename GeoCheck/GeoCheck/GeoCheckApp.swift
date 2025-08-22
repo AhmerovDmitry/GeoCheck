@@ -9,9 +9,17 @@ import SwiftUI
 
 @main
 struct GeoCheckApp: App {
+    @StateObject private var authService = AuthService()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if authService.isAuthenticated {
+                MainAppView()
+                    .environmentObject(authService)
+            } else {
+                AuthorizationView()
+                    .environmentObject(authService)
+            }
         }
     }
 }
